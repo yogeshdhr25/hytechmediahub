@@ -337,7 +337,6 @@ export const TEAM = {
     { name: "Yogita Davane", role: "Accountant", image: "team-yogita.jpg" },
     { name: "Sandeep Ambesange", role: "Operation Manager", image: "team-sandeep.jpg" },
     { name: "Shubhangi Karale", role: "Graphic Designer", image: "team-shubhangi.jpg" },
-    { name: "Abhishek Khillare", role: "Videographer & Video Editor", image: "team-abhijit.jpg" },
     { name: "Aniket Koli", role: "Video Editor", image: "team-aniket.jpg" },
     { name: "Akash Kamble", role: "Graphic Designer", image: "team-akash.jpeg", pos: "center 20%" },
   ],

@@ -100,7 +100,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-2 border-t border-neutral-800 pt-6 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} HY Tech Media Hub. All rights reserved.</p>
-          <p>Made with care in Pune, India.</p>
+          <p>Designed by Hy Tech Media Hub</p>
         </div>
       </div>
     </footer>
