@@ -42,3 +42,4 @@ npm run build && npm start
 - **Instagram thumbnails:** `/api/thumb` reads each reel's public Open Graph image. Instagram sometimes blocks server IPs; when that happens the card keeps its coloured gradient (nothing breaks). For guaranteed thumbnails, save images to `public/thumbs/` and point `thumb` in `lib/site.ts` at them.
 - **"About" nav link** scrolls to the "Why HY Tech" section (the live site has no separate About section).
 - **Adding a portfolio piece:** add `igReel("Title", "<shortcode>")`, `igPost(...)` or `yt("Title", "<videoId>", "<url>")` to a category in `lib/site.ts`.
+# Rebuild trigger
