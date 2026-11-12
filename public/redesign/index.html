@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="PHOTO PIXEL® offers premium photo frames, photo printing, personalized photo gifts, wall art, albums and professional photography services in Pune, Baner and Vishal Nagar.">
+<title>PHOTO PIXEL® | Photo Frames, Printing & Personalized Gifts</title>
+<link rel="icon" href="https://photopixel.co.in/brand/photopixel-logo.webp">
+<link rel="preload" as="image" href="https://photopixel.co.in/brand/photopixel-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{--red:#ff1e1e;--red-deep:#d40000;--black:#0a0a0a;--ink:#111;--paper:#fff;--gray:#fafafa;--muted:#6b6b6b;--line:#e5e5e5;--serif:"Playfair Display",Georgia,serif;--sans:Manrope,system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+/* dark base so there is never a white flash while loading */
+html{scroll-behavior:smooth;background:var(--black);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+ul{list-style:none}
+body.is-loading{overflow:hidden}
+
+/* ---------- Loading screen: transparent logo on black, no white ---------- */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .7s var(--ease),visibility .7s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#loader img{width:min(260px,58vw);height:auto;background:transparent;animation:pulse 1.8s ease-in-out infinite}
+#loader .bar{width:min(180px,44vw);height:2px;background:rgba(255,255,255,.14);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:40%;background:var(--red);animation:slide 1.2s var(--ease) infinite}
+@keyframes pulse{0%,100%{opacity:.75;transform:scale(.98)}50%{opacity:1;transform:scale(1.02)}}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+
+/* ---------- Type & helpers ---------- */
+.wrap{width:min(1320px,100% - 40px);margin-inline:auto}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:.72rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
+.eyebrow::before{content:"";width:44px;height:2px;background:var(--red)}
+.h2{font-family:var(--serif);font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:.95;font-size:clamp(2.2rem,5.4vw,4.6rem)}
+.h2 em{font-style:normal;color:var(--red)}
+.lead{color:var(--muted);font-size:1.05rem;max-width:520px}
+.dark{background:var(--black);color:#fff}.dark .lead{color:rgba(255,255,255,.62)}
+.gray{background:var(--gray)}
+section{position:relative}
+.pad{padding:clamp(72px,10vw,140px) 0}
+.head{display:grid;gap:22px;margin-bottom:clamp(36px,5vw,64px)}
+.head.split{grid-template-columns:1fr;align-items:end}
+@media(min-width:900px){.head.split{grid-template-columns:1.3fr 1fr}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:700;font-size:.92rem;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-deep)}
+.btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff}.btn-ghost:hover{background:#fff;color:var(--black)}
+.btn-white{background:#fff;color:var(--black)}.btn-white:hover{background:var(--black);color:#fff}
+.btn-line{border:1px solid var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
+.link-arrow{font-size:.74rem;letter-spacing:.28em;font-weight:600;text-transform:uppercase;display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid transparent;padding-bottom:3px}
+.link-arrow:hover{border-color:currentColor}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.card-img{position:relative;overflow:hidden;background:#e9e9e9}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.card:hover .card-img img{transform:scale(1.06)}
+.card h3{font-size:1.02rem;font-weight:700;margin-top:16px}
+.card p{font-size:.86rem;color:var(--muted);margin-top:4px}
+.dark .card p{color:rgba(255,255,255,.6)}
+
+/* ---------- Header ---------- */
+header.site{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:background .4s,padding .4s,box-shadow .4s,color .4s;color:#fff}
+header.site.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);color:var(--ink);padding:12px 0;box-shadow:0 1px 0 var(--line)}
+header.site .row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header.site .logo img{height:28px;width:auto;background:transparent}
+header.site nav.main{display:none;gap:34px;align-items:center}
+header.site nav.main a,header.site nav.main button{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.9;transition:opacity .2s,color .2s}
+header.site nav.main a:hover,header.site nav.main button:hover{opacity:1;color:var(--red)}
+.more{position:relative}
+.more .menu{position:absolute;top:calc(100% + 16px);right:-20px;min-width:220px;background:#fff;color:var(--ink);padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s var(--ease)}
+.more:hover .menu,.more:focus-within .menu{opacity:1;visibility:visible;transform:none}
+.more .menu a{display:block;padding:11px 14px;color:var(--ink)!important;letter-spacing:.14em}
+.more .menu a:hover{background:var(--gray);color:var(--red)!important}
+header.site .right{display:flex;align-items:center;gap:14px}
+.burger{width:44px;height:44px;border:1px solid currentColor;display:grid;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:currentColor;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+@media(min-width:1024px){header.site nav.main{display:flex}.burger{display:none}}
+.drawer{position:fixed;inset:0;z-index:200;background:var(--black);color:#fff;padding:90px 28px 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .6s var(--ease);overflow:auto}
+.drawer.open{transform:none}
+.drawer a{font-family:var(--serif);font-weight:800;font-size:2rem;text-transform:uppercase;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.drawer .x{position:absolute;top:22px;right:22px;width:44px;height:44px;border:1px solid #fff;font-size:1.3rem}
+
+/* ---------- Hero ---------- */
+#home{min-height:100svh;background:var(--black);color:#fff;display:flex;align-items:center;overflow:hidden;padding:130px 0 90px}
+#home .bg{position:absolute;inset:0}
+#home .bg img{width:100%;height:100%;object-fit:cover;opacity:.55}
+#home .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.45) 55%,rgba(10,10,10,.75) 100%)}
+#home .inner{position:relative;z-index:3}
+#home .tag{display:flex;align-items:center;gap:16px;font-size:.72rem;letter-spacing:.3em;font-weight:700;margin-bottom:28px}
+#home .tag::before{content:"";width:60px;height:2px;background:var(--red)}
+#home h1{font-family:var(--serif);font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.03em;font-size:clamp(3.4rem,11vw,10rem)}
+#home h1 span{display:block;overflow:hidden}
+#home h1 span b{display:block;font-weight:900;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+body.ready #home h1 span b{transform:none}
+#home h1 span:nth-child(2) b{transition-delay:.12s}#home h1 span:nth-child(3) b{transition-delay:.24s}
+#home h1 .r{color:var(--red)}
+#home .sub{margin-top:30px;font-size:1.02rem;max-width:520px;color:rgba(255,255,255,.85)}
+#home .cta{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#home .woman{position:absolute;right:0;bottom:0;height:92%;width:44%;display:none;z-index:2;pointer-events:none}
+#home .woman::before{content:"";position:absolute;right:8%;bottom:6%;width:60%;height:60%;border-radius:50%;background:radial-gradient(circle,rgba(255,30,30,.28),transparent 70%)}
+#home .woman img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 20px 40px rgba(0,0,0,.55))}
+@media(min-width:1024px){#home .woman{display:block}}
+
+/* ---------- Marquee ---------- */
+.marquee{background:var(--black);color:#fff;overflow:hidden;padding:20px 0;border-block:1px solid rgba(255,255,255,.08)}
+.marquee.red{background:var(--red)}
+.marquee .track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee span{font-family:var(--serif);font-weight:700;font-size:clamp(1.1rem,2.2vw,1.7rem);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding-right:1.2em}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- Statement ---------- */
+.statement{padding:clamp(70px,9vw,130px) 0}
+.statement h2{font-family:var(--serif);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.03em;font-size:clamp(2.6rem,8vw,7rem)}
+.statement h2 em{font-style:normal;color:var(--red)}
+.statement p{margin-top:28px;font-size:clamp(1.05rem,1.8vw,1.5rem);max-width:820px;font-weight:500}
+.statement p .w{opacity:.18;transition:opacity .5s}.statement p .w.on{opacity:1}
+
+/* ---------- What we create ---------- */
+.create{display:grid;gap:22px}
+@media(min-width:900px){.create{grid-template-columns:repeat(3,1fr)}}
+.create a{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#111;color:#fff}
+.create img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:transform 1.1s var(--ease),opacity .5s}
+.create a:hover img{transform:scale(1.07);opacity:.6}
+.create a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.85))}
+.create .t{position:absolute;left:28px;right:28px;bottom:28px;z-index:2}
+.create .n{font-family:var(--serif);font-weight:800;font-size:.95rem;color:var(--red);letter-spacing:.1em}
+.create h3{font-family:var(--serif);font-weight:800;font-size:clamp(1.8rem,3vw,2.6rem);text-transform:uppercase;line-height:1;margin:8px 0 10px}
+.create p{font-size:.92rem;color:rgba(255,255,255,.78);max-width:300px}
+
+/* ---------- Frames carousel ---------- */
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(20px,calc((100vw - 1320px)/2)) 30px;scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.grab{cursor:grabbing;scroll-snap-type:none}
+.rail .card{flex:0 0 clamp(220px,24vw,290px);scroll-snap-align:start}
+.rail .card-img{aspect-ratio:3/4}
+.arrows{display:flex;gap:10px;margin-top:8px;justify-content:flex-end}
+.arrows button{width:52px;height:52px;border:1px solid var(--ink);border-radius:50%;font-size:1.1rem;transition:.25s}
+.arrows button:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ---------- Frame selector ---------- */
+.sel{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.sel{grid-template-columns:1fr 1.1fr;gap:70px}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0}
+.chip{padding:12px 24px;border:1px solid var(--ink);border-radius:999px;font-weight:700;font-size:.85rem;transition:.25s}
+.chip:hover{border-color:var(--red);color:var(--red)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sel .stage{position:relative;aspect-ratio:1/1;background:#e9e9e9;overflow:hidden}
+.sel .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.sel .stage .lab{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-weight:800;letter-spacing:.2em;font-size:.72rem;padding:12px 20px}
+#selDesc{font-size:1.15rem;max-width:400px;margin-bottom:28px;min-height:3.2em}
+
+/* ---------- Wall art ---------- */
+.wall{display:grid;gap:22px}
+@media(min-width:900px){.wall{grid-template-columns:1.1fr 1fr 1fr;grid-auto-rows:minmax(0,1fr)}}
+.wall .hero-tile{position:relative;overflow:hidden;min-height:420px;background:#111}
+.wall .hero-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wall .grid5{grid-column:span 2;display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.wall .grid5 .card-img{aspect-ratio:4/5}
+@media(max-width:899px){.wall .grid5{grid-column:auto}}
+.wall .grid5 .card:nth-child(5){grid-column:span 2}.wall .grid5 .card:nth-child(5) .card-img{aspect-ratio:16/8}
+
+/* ---------- Product grid (prints / gifts) ---------- */
+.grid{display:grid;gap:26px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr);gap:34px}}
+.grid .card-img{aspect-ratio:4/5}
+
+/* ---------- Albums ---------- */
+.albums{display:grid;gap:22px}
+@media(min-width:900px){.albums{grid-template-columns:repeat(3,1fr)}}
+.albums .card-img{aspect-ratio:3/4}
+.albums h3{font-family:var(--serif);font-weight:800;font-size:1.5rem;text-transform:uppercase;margin-top:18px}
+.albums .card:nth-child(2){margin-top:0}
+@media(min-width:900px){.albums .card:nth-child(2){margin-top:60px}}
+
+/* ---------- Restoration ---------- */
+.cmp{position:relative;max-width:980px;margin:0 auto;aspect-ratio:16/10;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;background:#111}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .orig{filter:grayscale(1) contrast(.8) brightness(.9)}
+.cmp .rest{filter:saturate(1.25) contrast(1.1) brightness(1.08) sepia(.15);clip-path:inset(0 50% 0 0)}
+.cmp .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px)}
+.cmp .handle::after{content:"↔";position:absolute;top:50%;left:50%;width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;transform:translate(-50%,-50%);font-size:1.2rem;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.cmp .tag{position:absolute;top:18px;padding:8px 14px;background:rgba(0,0,0,.7);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.22em}
+.cmp .tag.l{left:18px;background:var(--red)}.cmp .tag.r{right:18px}
+.hint{text-align:center;margin-top:20px;font-size:.72rem;letter-spacing:.3em;font-weight:700;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- Process ---------- */
+.steps{display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:900px){.steps{grid-template-columns:repeat(5,1fr);border-top:0}}
+.step{padding:30px 0;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.step{padding:0 24px 0 0;border-bottom:0;border-right:1px solid var(--line);margin-right:24px}.step:last-child{border-right:0}}
+.step .n{font-family:var(--serif);font-weight:900;font-size:3.4rem;color:var(--red);line-height:1}
+.step h3{font-size:1.05rem;font-weight:700;margin-top:18px}
+
+/* ---------- Why ---------- */
+.why{display:grid;gap:0}
+@media(min-width:800px){.why{grid-template-columns:repeat(3,1fr)}}
+.why div{padding:34px 26px 34px 0;border-top:1px solid rgba(255,255,255,.14)}
+.why .n{font-family:var(--serif);font-weight:800;color:var(--red);font-size:1rem;letter-spacing:.1em}
+.why h3{font-family:var(--serif);font-weight:800;font-size:1.6rem;text-transform:uppercase;margin-top:10px;line-height:1.05}
+
+/* ---------- Closer look ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.gal{display:grid;gap:24px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal .card-img{aspect-ratio:4/5}
+.gal.one{grid-template-columns:1fr}@media(min-width:900px){.gal.one{grid-template-columns:repeat(3,1fr)}}
+.gal .card{animation:fade .6s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- Photography ---------- */
+.ph{display:grid;gap:22px}
+@media(min-width:900px){.ph{grid-template-columns:repeat(3,1fr)}}
+.ph a{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#000}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform 1.1s var(--ease),opacity .5s}
+.ph a:hover img{transform:scale(1.07);opacity:.55}
+.ph a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.9))}
+.ph .t{position:absolute;z-index:2;left:26px;right:26px;bottom:26px}
+.ph h3{font-family:var(--serif);font-weight:800;font-size:1.9rem;text-transform:uppercase;line-height:1}
+.ph p{font-size:.88rem;color:rgba(255,255,255,.75);margin:8px 0 18px}
+.ph .link-arrow{color:var(--red)}
+.strip{margin-top:46px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
+.strip span{font-size:.72rem;letter-spacing:.3em;font-weight:700}
+.strip a{font-family:var(--serif);font-weight:700;font-size:1.6rem;color:var(--red)}
+
+/* ---------- About / Founder ---------- */
+.vals{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:50px}
+@media(min-width:900px){.vals{grid-template-columns:repeat(4,1fr)}}
+.vals div{padding:26px 20px 26px 0;border-top:1px solid var(--line)}
+.vals .n{font-family:var(--serif);font-weight:800;color:var(--red)}
+.vals h3{font-family:var(--serif);font-weight:800;font-size:1.7rem;text-transform:uppercase;margin-top:6px}
+.founder{margin-top:clamp(70px,9vw,120px);display:grid;gap:44px;align-items:center}
+@media(min-width:900px){.founder{grid-template-columns:.9fr 1.1fr;gap:80px}}
+.founder .pic{position:relative;aspect-ratio:4/5;background:#efefef;overflow:hidden}
+.founder .pic img{width:100%;height:100%;object-fit:cover}
+.founder .pic .bd{position:absolute;left:0;bottom:0;background:var(--black);color:#fff;padding:20px 26px}
+.founder .pic .bd small{display:block;font-size:.66rem;letter-spacing:.3em;color:var(--red);font-weight:800}
+.founder .pic .bd b{font-family:var(--serif);font-size:1.5rem;letter-spacing:.02em}
+.founder .role{font-size:.72rem;letter-spacing:.3em;font-weight:800;color:var(--red);margin-top:26px}
+.founder blockquote{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1.25;margin-top:16px}
+
+/* ---------- Locations ---------- */
+.loc-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:38px}
+.loc-panel{display:none;grid-template-columns:1fr;gap:34px;padding:clamp(28px,4vw,56px);background:var(--gray);border:1px solid var(--line)}
+.loc-panel.on{display:grid;animation:fade .6s var(--ease)}
+@media(min-width:900px){.loc-panel.on{grid-template-columns:1fr 1fr}}
+.loc-panel .city{font-family:var(--serif);font-weight:900;font-size:clamp(2.6rem,6vw,5rem);text-transform:uppercase;line-height:.9}
+.loc-panel .sm{font-size:.7rem;letter-spacing:.3em;font-weight:800;color:var(--red);margin-bottom:14px}
+.loc-panel dl{display:grid;gap:18px;align-content:start}
+.loc-panel dt{font-size:.66rem;letter-spacing:.26em;color:var(--muted);font-weight:800;text-transform:uppercase}
+.loc-panel dd{font-size:1.02rem;font-weight:600}
+.loc-panel dd a:hover{color:var(--red)}
+.loc-panel .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.soon{align-self:center}.soon p{color:var(--muted);margin-top:10px}
+
+/* ---------- CTA ---------- */
+.cta-band{background:var(--red);color:#fff;text-align:center;padding:clamp(80px,11vw,150px) 0}
+.cta-band h2{font-family:var(--serif);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.03em;font-size:clamp(2.6rem,8vw,7.2rem)}
+.cta-band p{margin:26px 0 38px;font-size:1.15rem}
+.cta-band .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+/* ---------- Contact ---------- */
+.contact{display:grid;gap:56px}
+@media(min-width:960px){.contact{grid-template-columns:1.2fr 1fr;gap:90px}}
+form .f{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:640px){form .f{grid-template-columns:1fr 1fr}form .f .full{grid-column:span 2}}
+label{display:block;font-size:.66rem;letter-spacing:.26em;font-weight:800;text-transform:uppercase}
+input,select,textarea{width:100%;margin-top:8px;padding:14px 0;border:0;border-bottom:1px solid #bdbdbd;background:transparent;font:inherit;font-size:1rem;outline:0;border-radius:0;transition:border-color .25s}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{resize:vertical;min-height:110px}
+#formMsg{margin-top:18px;font-weight:600;min-height:1.5em}
+.info h3{font-family:var(--serif);font-weight:900;font-size:2rem;text-transform:uppercase}
+.info .role{font-size:.7rem;letter-spacing:.3em;color:var(--muted);font-weight:800;margin:6px 0 0;text-transform:uppercase}
+.info .who{font-family:var(--serif);font-weight:700;font-size:1.4rem;margin-bottom:26px}
+.info .blk{padding:20px 0;border-top:1px solid var(--line)}
+.info .blk small{display:block;font-size:.66rem;letter-spacing:.26em;font-weight:800;color:var(--red);margin-bottom:8px}
+.info .blk a{display:block;font-weight:600}.info .blk a:hover{color:var(--red)}
+.wa{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--black);color:#fff;padding:22px 26px;margin-top:10px;transition:background .3s}
+.wa:hover{background:#25d366}
+.wa small{display:block;font-size:.62rem;letter-spacing:.26em;color:var(--red);font-weight:800}.wa:hover small{color:#fff}
+.wa b{font-family:var(--serif);font-size:1.5rem}
+.soc{display:flex;gap:12px;margin-top:22px}
+.soc a{padding:10px 16px;border:1px solid var(--ink);border-radius:999px;font-size:.78rem;font-weight:700;transition:.25s}
+.soc a:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ---------- Footer ---------- */
+footer.site{background:var(--black);color:#fff;padding:clamp(60px,8vw,100px) 0 30px}
+footer .top{display:grid;gap:44px}
+@media(min-width:900px){footer .top{grid-template-columns:1.3fr 1fr 1fr 1.3fr}}
+footer .logo img{height:34px;width:auto;background:transparent}
+footer .slogan{font-family:var(--serif);font-weight:800;font-size:1.6rem;text-transform:uppercase;line-height:1;margin:22px 0 14px}
+footer h4{font-size:.68rem;letter-spacing:.28em;color:var(--red);font-weight:800;margin-bottom:18px}
+footer li{margin:9px 0;font-size:.92rem;color:rgba(255,255,255,.75)}
+footer a:hover{color:var(--red)}
+footer .loc b{display:block;font-size:.68rem;letter-spacing:.2em;margin-top:14px}
+footer .bot{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem;color:rgba(255,255,255,.55);letter-spacing:.06em}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:800;font-size:.7rem;letter-spacing:.04em;transition:transform .3s var(--ease)}
+.wa-float:hover{transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="is-loading">
+
+<!-- Loading screen: transparent logo, dark background (no white) -->
+<div id="loader" aria-label="Loading">
+  <img src="https://photopixel.co.in/brand/photopixel-logo.webp" alt="PHOTO PIXEL®">
+  <div class="bar"><i></i></div>
+</div>
+
+<header class="site" id="hdr">
+  <div class="wrap row">
+    <a class="logo" href="#home" aria-label="PHOTO PIXEL® home"><img src="https://photopixel.co.in/brand/photopixel-logo.webp" alt="PHOTO PIXEL®"></a>
+    <nav class="main">
+      <a href="#home">Home</a><a href="#frames">Frames</a><a href="#prints">Prints</a><a href="#gifts">Photo Gifts</a><a href="#wallart">Wall Art</a><a href="#albums">Albums</a>
+      <div class="more"><button type="button">More ▾</button>
+        <div class="menu"><a href="#photography">Photography</a><a href="#photography">Videography</a><a href="#restoration">Photo Restoration</a><a href="#about">About</a><a href="#locations">Locations</a><a href="#contact">Contact</a></div>
+      </div>
+    </nav>
+    <div class="right">
+      <a class="btn btn-red" href="#locations" style="padding:12px 22px;font-size:.85rem">Visit Store →</a>
+      <button class="burger" id="burger" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <button class="x" id="closeDrawer" aria-label="Close menu">✕</button>
+  <a href="#home">Home</a><a href="#frames">Frames</a><a href="#prints">Prints</a><a href="#gifts">Photo Gifts</a><a href="#wallart">Wall Art</a><a href="#albums">Albums</a><a href="#photography">Photography</a><a href="#restoration">Photo Restoration</a><a href="#about">About</a><a href="#locations">Locations</a><a href="#contact">Contact</a>
+</div>
+
+<main>
+<!-- HERO -->
+<section id="home">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1615876234886-fd9a39fda97f?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400" alt="Framed photographs on a premium wall"></div>
+  <div class="wrap inner">
+    <div class="tag">PHOTO PIXEL®</div>
+    <h1><span><b>Memories</b></span><span><b>Worth</b></span><span><b class="r">Framing.</b></span></h1>
+    <p class="sub">Premium Photo Frames, Photo Printing, Personalized Photo Gifts &amp; Wall Art.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="#frames">Explore Frames →</a>
+      <a class="btn btn-ghost" href="#gifts">Shop Photo Gifts →</a>
+      <a class="link-arrow" href="#locations">Visit Store →</a>
+    </div>
+  </div>
+  <div class="woman"><img src="https://photopixel.co.in/brand/woman.png" alt="Smiling PHOTO PIXEL customer pointing towards the slogan"></div>
+</section>
+
+<div class="marquee" data-marq></div>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="wrap">
+    <h2 class="rv">Memories<br>Worth <em>Framing.</em></h2>
+    <p id="story">Every photograph has a story. We turn those stories into beautiful prints, frames, gifts and wall art.</p>
+  </div>
+</section>
+
+<!-- WHAT WE CREATE -->
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">What we create</div><h2 class="h2" style="font-size:clamp(1.8rem,3.6vw,3rem);max-width:760px">Choose how you want to keep your memories.</h2></div>
+    <div class="create" id="create"></div>
+  </div>
+</section>
+
+<!-- FRAMES -->
+<section class="pad" id="frames" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="head split rv">
+      <div><div class="eyebrow" style="margin-bottom:22px">Photo Frames</div><h2 class="h2">Find your<br><em>perfect</em> frame.</h2></div>
+      <p class="lead">Different memories deserve different frames — from warm wood to modern black, white, metallic and glass.</p>
+    </div>
+  </div>
+  <div class="rail" id="rail"></div>
+  <div class="wrap"><div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
+</section>
+
+<!-- CHOOSE YOUR FRAME -->
+<section class="pad gray">
+  <div class="wrap sel">
+    <div class="rv">
+      <div class="eyebrow">Choose your frame</div>
+      <h2 class="h2" style="margin-top:22px">One memory,<br>endless frames.</h2>
+      <div class="chips" id="chips"></div>
+      <p id="selDesc"></p>
+      <a class="btn btn-red" href="#contact">View This Frame →</a>
+    </div>
+    <div class="stage rv"><img id="selImg" alt=""><div class="lab" id="selLab"></div></div>
+  </div>
+</section>
+
+<!-- WALL ART -->
+<section class="pad" id="wallart">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">Wall Art &amp; Gallery Walls</div><h2 class="h2">Create your own<br><em>gallery wall.</em></h2></div>
+    <div class="wall">
+      <div class="hero-tile rv"><img src="https://images.unsplash.com/photo-1615876234886-fd9a39fda97f?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400" alt="Home interior"></div>
+      <div class="grid5" id="wallGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINTS -->
+<section class="pad gray" id="prints">
+  <div class="wrap">
+    <div class="head split rv"><div><div class="eyebrow" style="margin-bottom:22px">Photo Printing</div><h2 class="h2">Print your<br><em>memories.</em></h2></div><p class="lead">From everyday snapshots to large statement prints, we bring your photographs to life.</p></div>
+    <div class="grid" id="printGrid"></div>
+  </div>
+</section>
+
+<!-- GIFTS -->
+<section class="pad" id="gifts">
+  <div class="wrap">
+    <div class="head split rv"><div><div class="eyebrow" style="margin-bottom:22px">Photo Gifts</div><h2 class="h2">Memories make<br>the best <em>gifts.</em></h2></div><p class="lead">Turn your favourite photographs into personalized gifts for the people who matter.</p></div>
+    <div class="grid" id="giftGrid"></div>
+  </div>
+</section>
+
+<!-- ALBUMS -->
+<section class="pad dark" id="albums">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">Photo Albums</div><h2 class="h2">Memories,<br>bound <em>beautifully.</em></h2></div>
+    <div class="albums" id="albumGrid"></div>
+  </div>
+</section>
+
+<!-- RESTORATION -->
+<section class="pad" id="restoration">
+  <div class="wrap">
+    <div class="head rv" style="text-align:center;justify-items:center"><div class="eyebrow">Photo Restoration</div><h2 class="h2">Bring old memories<br><em>back to life.</em></h2><p class="lead">Drag the slider to see how we revive faded, damaged photographs — ready to print and frame again.</p></div>
+    <div class="cmp" id="cmp">
+      <img class="orig" src="https://images.unsplash.com/photo-1542216515-4e6a586c1ca0?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400" alt="Old photo">
+      <img class="rest" id="rest" src="https://images.unsplash.com/photo-1542216515-4e6a586c1ca0?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400" alt="Restored photo">
+      <div class="handle" id="handle"></div>
+      <span class="tag l">RESTORED</span><span class="tag r">ORIGINAL</span>
+    </div>
+    <p class="hint">Drag to compare</p>
+  </div>
+</section>
+
+<div class="marquee red" data-marq></div>
+
+<!-- PROCESS -->
+<section class="pad">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">The Process</div><h2 class="h2">From photo<br>to <em>frame.</em></h2></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="pad dark">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">Why PHOTO PIXEL®?</div></div>
+    <div class="why" id="why"></div>
+  </div>
+</section>
+
+<!-- CLOSER LOOK -->
+<section class="pad">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">Our Products &amp; Work</div><h2 class="h2">A closer look.</h2></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<!-- PHOTOGRAPHY -->
+<section class="pad dark" id="photography">
+  <div class="wrap">
+    <div class="head split rv"><div><div class="eyebrow" style="margin-bottom:22px">Additional Services</div><h2 class="h2">And yes,<br>we also <em>capture</em> moments.</h2></div>
+      <div><p class="lead">We print your memories. We frame them. And when you need us, we capture them too.</p><p class="lead" style="margin-top:14px">Professional photography and videography for the moments you want to remember.</p></div></div>
+    <div class="ph" id="phGrid"></div>
+    <div class="strip"><span>OUR PHOTOGRAPHIC SERVICES</span><a href="https://www.instagram.com/photopixel_stories" target="_blank" rel="noopener">@photopixel_stories</a></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="pad" id="about">
+  <div class="wrap">
+    <div class="head split rv"><div><div class="eyebrow" style="margin-bottom:22px">About PHOTO PIXEL®</div><h2 class="h2">More than a photo.<br><em>A memory.</em></h2></div><p class="lead">PHOTO PIXEL® is dedicated to transforming photographs into beautiful prints, premium frames, personalized gifts and timeless wall art.</p></div>
+    <div class="vals" id="vals"></div>
+    <div class="founder">
+      <div class="pic rv"><img src="https://photopixel.co.in/brand/vishal-dhumale.webp" alt="VISHAL DHUMALE"><div class="bd"><small>PHOTO PIXEL®</small><b>VISHAL DHUMALE</b></div></div>
+      <div class="rv">
+        <div class="eyebrow">The Founder</div>
+        <h2 class="h2" style="margin-top:22px;font-size:clamp(2rem,4vw,3.4rem)">The person behind<br>PHOTO PIXEL®</h2>
+        <div class="role">FOUNDER &amp; OWNER</div>
+        <blockquote>“At PHOTO PIXEL®, we believe every memory deserves a beautiful place in your home.”</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="pad gray" id="locations">
+  <div class="wrap">
+    <div class="head split rv"><div><div class="eyebrow" style="margin-bottom:22px">Locations</div><h2 class="h2">Three locations.<br>One PHOTO PIXEL® <em>experience.</em></h2></div><p class="lead">Visit us for premium frames, photo printing, personalized gifts, albums and more.</p></div>
+    <div class="loc-tabs" id="locTabs"></div>
+    <div id="locPanels"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="wrap rv">
+    <h2>Your memories<br>are worth framing.</h2>
+    <p>Print them. Frame them. Gift them. Keep them forever.</p>
+    <div class="row"><a class="btn btn-white" href="#frames">Explore Frames →</a><a class="btn btn-ghost" href="#gifts">Explore Photo Gifts →</a><a class="btn btn-ghost" href="#locations">Visit Our Store →</a></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="pad gray" id="contact">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow rv">Contact</div>
+      <h2 class="h2 rv" style="margin:22px 0 14px">Let's frame<br>your <em>memories.</em></h2>
+      <p class="lead rv" style="margin-bottom:44px">Bring us your favourite moments.</p>
+      <form id="form" novalidate>
+        <div class="f">
+          <div><label for="fn">Name *</label><input id="fn" name="name" required></div>
+          <div><label for="fp">Phone</label><input id="fp" name="phone" type="tel"></div>
+          <div><label for="fe">Email *</label><input id="fe" name="email" type="email" required></div>
+          <div><label for="fd">Preferred Date</label><input id="fd" name="date" type="date"></div>
+          <div class="full"><label for="fs">Service</label>
+            <select id="fs" name="service"><option>Photo Frames</option><option>Photo Printing</option><option>Photo Gifts</option><option>Wall Art</option><option>Photo Albums</option><option>Photo Restoration</option><option>Photography</option><option>Videography</option><option>Other</option></select></div>
+          <div class="full"><label for="fm">Message *</label><textarea id="fm" name="message" required></textarea></div>
+        </div>
+        <button class="btn btn-red" type="submit" style="margin-top:34px">Send Enquiry →</button>
+        <p id="formMsg" role="status"></p>
+      </form>
+    </div>
+    <aside class="info rv">
+      <h3>PHOTO PIXEL®</h3>
+      <p class="role">Founder &amp; Owner</p>
+      <p class="who">VISHAL DHUMALE</p>
+      <div class="blk"><small>BANER — HEAD OFFICE &amp; MAIN STORE</small><a href="tel:+919975992227">+91 99759 92227</a><a href="mailto:order@photopixel.co.in">Order@photopixel.co.in</a></div>
+      <div class="blk"><small>VISHAL NAGAR — BRANCH</small><a href="tel:+919975992227">+91 99759 92227</a><a href="mailto:vishalnagar@photopixel.co.in">Vishalnagar@photopixel.co.in</a></div>
+      <a class="wa" href="https://wa.me/919975992227?text=Hi%20PHOTO%20PIXEL%2C%20I'd%20like%20to%20print%20and%20frame%20my%20memories." target="_blank" rel="noopener"><span><small>FASTEST REPLY</small><b>WhatsApp Us</b></span><span style="font-size:1.4rem">→</span></a>
+      <div class="soc"><a href="https://www.instagram.com/photopixel.co.in" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/photopixel_stories" target="_blank" rel="noopener">Stories</a><a href="https://maps.app.goo.gl/8D8QmeCwSSKFmZFr6?g_st=i" target="_blank" rel="noopener">Maps</a></div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="#home"><img src="https://photopixel.co.in/brand/photopixel-logo.webp" alt="PHOTO PIXEL®"></a>
+        <div class="slogan">Memories worth framing.</div>
+        <p style="font-size:.85rem;color:rgba(255,255,255,.6)">Founder &amp; Owner<br><b style="color:#fff">VISHAL DHUMALE</b></p>
+      </div>
+      <div><h4>EXPLORE</h4><ul>
+        <li><a href="#home">Home</a></li><li><a href="#frames">Frames</a></li><li><a href="#prints">Prints</a></li><li><a href="#gifts">Photo Gifts</a></li><li><a href="#wallart">Wall Art</a></li><li><a href="#albums">Albums</a></li><li><a href="#photography">Photography</a></li><li><a href="#photography">Videography</a></li><li><a href="#restoration">Photo Restoration</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>SERVICES</h4><ul><li>Photo Frames</li><li>Photo Printing</li><li>Photo Gifts</li><li>Wall Art</li><li>Photo Albums</li><li>Photo Restoration</li><li>Photography</li><li>Videography</li></ul></div>
+      <div class="loc"><h4>LOCATIONS</h4>
+        <b>BANER — HEAD OFFICE &amp; MAIN STORE</b><ul><li><a href="tel:+919975992227">+91 99759 92227</a></li><li><a href="mailto:order@photopixel.co.in">Order@photopixel.co.in</a></li><li><a href="https://maps.app.goo.gl/8D8QmeCwSSKFmZFr6?g_st=i" target="_blank" rel="noopener">Directions</a></li></ul>
+        <b>VISHAL NAGAR — BRANCH</b><ul><li><a href="tel:+919975992227">+91 99759 92227</a></li><li><a href="mailto:vishalnagar@photopixel.co.in">Vishalnagar@photopixel.co.in</a></li><li><a href="https://maps.app.goo.gl/WppLjaFTEZhgXsLQ7?g_st=iw" target="_blank" rel="noopener">Directions</a></li></ul>
+        <div class="soc" style="margin-top:20px"><a style="border-color:rgba(255,255,255,.35)" href="https://www.instagram.com/photopixel.co.in" target="_blank" rel="noopener">Instagram</a><a style="border-color:rgba(255,255,255,.35)" href="https://www.instagram.com/photopixel_stories" target="_blank" rel="noopener">Stories</a></div>
+      </div>
+    </div>
+    <div class="bot"><span>© 2026 PHOTO PIXEL®. All Rights Reserved.</span><span>VISHAL DHUMALE</span></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/919975992227?text=Hi%20PHOTO%20PIXEL%2C%20I'd%20like%20to%20print%20and%20frame%20my%20memories." target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+
+<script>
+(function(){
+"use strict";
+/* ---- Config: point this at your backend if you have one that accepts POST JSON ---- */
+var INQUIRY_API = "/api/inquiries";     // falls back to email if this fails
+var INQUIRY_EMAIL = "order@photopixel.co.in"; // keep lowercase
+
+var U="https://images.unsplash.com/photo-",Q="?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",P="https://images.pexels.com/photos/",PQ="?auto=compress&cs=tinysrgb&w=1400";
+var E="https://static.prod-images.emergentagent.com/jobs/02c394d3-6fe3-4fef-a66d-f11940508881/images/";
+var I={
+ wood:E+"baccecb5d6529c87e8d95cd77f906e97b25b25f88f9b7b3775f846203ab6075c.jpeg",
+ custom:E+"f933790d0063132753b203dc40e29d3d92f546dd0ff19d2206d03f9d099fc638.jpeg",
+ persFrame:E+"28e40f571e819c131f620b20557663efc87bd0289a9f5f04d78f6bf2b80df598.jpeg",
+ black:U+"1683523946422-64283e8af4d5"+Q, white:U+"1550243595-4cb7dd708a89"+Q, metal:U+"1773867567786-99e27b041610"+Q,
+ collage:U+"1513519245088-0e12902e5a38"+Q, room:U+"1615876234886-fd9a39fda97f"+Q, canvas:U+"1594408052115-7e8b8a6261f9"+Q,
+ stmt:U+"1647082550285-119acfd169f2"+Q,
+ pr1:P+"9219057/pexels-photo-9219057.jpeg"+PQ, pr2:P+"9219062/pexels-photo-9219062.jpeg"+PQ,
+ mug:U+"1576962101359-dc312a5ee63b"+Q, cushion:U+"1509046725455-ad9638a050e8"+Q, box:P+"7764418/pexels-photo-7764418.jpeg"+PQ,
+ alb1:U+"1676883344224-2fa5de6025db"+Q, alb2:U+"1646645733353-55c8bfb60a70"+Q, alb3:U+"1662108052701-29c0d7fd0456"+Q,
+ photo:U+"1519741196428-6a2175fa2557"+Q, video:U+"1496559249665-c7e2874707ea"+Q, prod:P+"23991039/pexels-photo-23991039.jpeg"+PQ
+};
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function card(img,t,d,extra){return '<article class="card rv"><div class="card-img" style="'+(extra||'')+'"><img loading="lazy" src="'+img+'" alt="'+t+'"></div><h3>'+t+'</h3>'+(d?'<p>'+d+'</p>':'')+'</article>'}
+
+/* ---- Marquees ---- */
+var mt="PHOTO PIXEL® — MEMORIES WORTH FRAMING — PRINT · FRAME · GIFT · PRESERVE — ";
+$$("[data-marq]").forEach(function(m){var s="";for(var i=0;i<12;i++)s+="<span>"+mt+"</span>";m.innerHTML='<div class="track">'+s+'</div>'});
+
+/* ---- What we create ---- */
+$("#create").innerHTML=[
+ ["01","Photo Frames","Premium frames in wood, black, white, metallic and glass.","#frames",I.wood],
+ ["02","Photo Prints","From everyday snapshots to large statement enlargements.","#prints",I.pr1],
+ ["03","Photo Gifts","Turn your favourite moments into personalized keepsakes.","#gifts",I.mug]
+].map(function(c){return '<a class="rv" href="'+c[3]+'"><img loading="lazy" src="'+c[4]+'" alt="'+c[1]+'"><div class="t"><div class="n">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div></a>'}).join("");
+
+/* ---- Frames rail ---- */
+var frames=[["Wooden Frames","Warm, natural and timeless.",I.wood],["Black Frames","Modern, minimal and premium.",I.black],["White Frames","Clean, bright and contemporary.",I.white],["Metallic Frames","Elegant metallic finish.",I.metal],["Collage Frames","Multiple memories, beautifully arranged.",I.collage],["Floating Frames","Modern depth effect.",I.room],["Glass Frames","Clean and sophisticated.",I.white],["Gallery Wall Sets","Multiple coordinated frames.",I.collage],["Tabletop Frames","For desks, shelves and bedsides.",I.black],["Custom Frames","Customized sizes and designs.",I.custom]];
+$("#rail").innerHTML=frames.map(function(f){return card(f[2],f[0],f[1],'aspect-ratio:3/4').replace(' rv"','"')}).join("");
+var rail=$("#rail");
+$("#prev").onclick=function(){rail.scrollBy({left:-320,behavior:"smooth"})};
+$("#next").onclick=function(){rail.scrollBy({left:320,behavior:"smooth"})};
+(function(){var d=false,x=0,s=0;rail.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;d=true;x=e.clientX;s=rail.scrollLeft;rail.classList.add("grab")});
+window.addEventListener("pointerup",function(){d=false;rail.classList.remove("grab")});
+window.addEventListener("pointermove",function(e){if(d)rail.scrollLeft=s-(e.clientX-x)});
+rail.addEventListener("dragstart",function(e){e.preventDefault()})})();
+
+/* ---- Frame selector ---- */
+var sel={Wood:["Warm oak & walnut tones for timeless portraits.",I.wood],Black:["Minimal matte black for a modern gallery look.",I.black],White:["Bright, clean edges that suit any interior.",I.white],Metallic:["Refined metallic finish with subtle sheen.",I.metal],Glass:["Sleek glass-front for a sophisticated display.",I.white],Collage:["Many memories arranged into one statement piece.",I.collage]};
+var chips=$("#chips");
+Object.keys(sel).forEach(function(k,i){var b=document.createElement("button");b.className="chip"+(i?"":" on");b.textContent=k;b.type="button";b.onclick=function(){pick(k)};chips.appendChild(b)});
+function pick(k){$$(".chip",chips).forEach(function(c){c.classList.toggle("on",c.textContent===k)});var im=$("#selImg");im.style.opacity=0;setTimeout(function(){im.src=sel[k][1];im.alt=k;im.onload=function(){im.style.opacity=1};setTimeout(function(){im.style.opacity=1},300)},200);$("#selDesc").textContent=sel[k][0];$("#selLab").textContent=k.toUpperCase()+" FRAME"}
+pick("Wood");
+
+/* ---- Wall art ---- */
+$("#wallGrid").innerHTML=[["Premium Wood Frame","Perfect for family portraits and timeless memories.",I.wood],["Collage Wall Set","Many memories arranged into one statement.",I.collage],["Modern Black Frame","Minimal and premium for any wall.",I.black],["Canvas Wall Art","Statement pieces that anchor a room.",I.canvas],["White Gallery Frame","Bright, clean edges for a modern look.",I.white]].map(function(c){return card(c[2],c[0],c[1])}).join("");
+
+/* ---- Prints / Gifts / Albums ---- */
+$("#printGrid").innerHTML=[["Standard Prints","4×6, 5×7, 6×8",I.pr1],["Large Prints","8×10, 12×18 & enlargements",I.pr2],["Canvas Prints","Photographs on premium canvas",I.canvas],["Collage Prints","Multiple photos arranged together",I.collage],["Glossy Finish","Vivid, premium glossy prints",I.pr2],["Matte Finish","Elegant, glare-free matte prints",I.pr1]].map(function(c){return card(c[2],c[0],c[1])}).join("");
+$("#giftGrid").innerHTML=[["Personalized Frames","A memory made to be displayed.",I.persFrame],["Photo Mugs","Your favourite memory, part of every morning.",I.mug],["Photo Cushions","A favourite photograph you can keep close.",I.cushion],["Photo Gift Boxes","Beautifully packaged memory gifting.",I.box],["Personalized Albums","Your story, bound beautifully.",I.alb1],["Custom Photo Gifts","Clocks, keychains & more, made yours.",I.cushion]].map(function(c){return card(c[2],c[0],c[1])}).join("");
+$("#albumGrid").innerHTML=[["Wedding Albums",I.alb1],["Family Albums",I.alb2],["Premium Photo Books",I.alb3]].map(function(c){return '<article class="card rv"><div class="card-img"><img loading="lazy" src="'+c[1]+'" alt="'+c[0]+'"></div><h3>'+c[0]+'</h3></article>'}).join("");
+
+/* ---- Restoration slider ---- */
+(function(){var box=$("#cmp"),rest=$("#rest"),h=$("#handle"),drag=false;
+function set(x){var r=box.getBoundingClientRect(),p=Math.max(0,Math.min(1,(x-r.left)/r.width))*100;h.style.left=p+"%";rest.style.clipPath="inset(0 "+(100-p)+"% 0 0)"}
+box.addEventListener("pointerdown",function(e){drag=true;box.setPointerCapture(e.pointerId);set(e.clientX)});
+box.addEventListener("pointermove",function(e){if(drag)set(e.clientX)});
+box.addEventListener("pointerup",function(){drag=false});box.addEventListener("pointercancel",function(){drag=false})})();
+
+/* ---- Process / Why / Values ---- */
+function pad(n){return n<10?"0"+n:""+n}
+$("#steps").innerHTML=["Choose Your Photo","Select Your Frame","Choose Your Size","We Print & Finish","Ready to Display"].map(function(t,i){return '<div class="step rv"><div class="n">'+pad(i+1)+'</div><h3>'+t+'</h3></div>'}).join("");
+$("#why").innerHTML=["Premium Frame Quality","High-Quality Photo Printing","Wide Frame Collection","Customized Designs","Personalized Photo Gifts","Professional Finishing"].map(function(t,i){return '<div class="rv"><div class="n">'+pad(i+1)+'</div><h3>'+t+'</h3></div>'}).join("");
+$("#vals").innerHTML=["Creativity","Quality","Precision","Passion"].map(function(t,i){return '<div class="rv"><div class="n">'+pad(i+1)+'</div><h3>'+t+'</h3></div>'}).join("");
+
+/* ---- Closer look tabs ---- */
+var gal={Frames:[["Wooden Portrait Frame",I.wood],["Modern Black Frame",I.black],["Collage Wall Set",I.collage]],Prints:[["Everyday Prints",I.pr1],["Enlargements",I.pr2]],"Photo Gifts":[["Personalized Mug",I.mug],["Memory Gift Box",I.box]],"Wall Art":[["Canvas Wall Art",I.canvas],["Statement Piece",I.stmt]],Albums:[["Wedding Album",I.alb1],["Family Photo Book",I.alb2]],Restoration:[["Restored Heritage Photo",U+"1542216515-4e6a586c1ca0"+Q]],Photography:[["Wedding Coverage",I.photo]]};
+var tabs=$("#tabs");
+Object.keys(gal).forEach(function(k,i){var b=document.createElement("button");b.className="chip"+(i?"":" on");b.type="button";b.textContent=k;b.onclick=function(){showGal(k)};tabs.appendChild(b)});
+function showGal(k){$$(".chip",tabs).forEach(function(c){c.classList.toggle("on",c.textContent===k)});$("#gal").className="gal"+(gal[k].length===1?" one":"");$("#gal").innerHTML=gal[k].map(function(c){return card(c[1],c[0],"").replace(' rv"','"')}).join("")}
+showGal("Frames");
+
+/* ---- Photography ---- */
+$("#phGrid").innerHTML=[["Photography","Weddings • Events • Portraits",I.photo],["Videography","Events • Wedding Films • Corporate",I.video],["Product Photography","Products • Brands • Campaigns",I.prod]].map(function(c){return '<a class="rv" href="https://www.instagram.com/photopixel_stories" target="_blank" rel="noopener"><img loading="lazy" src="'+c[2]+'" alt="'+c[0]+'"><div class="t"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><span class="link-arrow">Explore →</span></div></a>'}).join("");
+
+/* ---- Locations ---- */
+var locs=[
+ {tab:"01 — BANER",city:"BANER",tag:"HEAD OFFICE & MAIN STORE",name:"PHOTO PIXEL® BANER",svc:"Prints • Frames • Photo Gifts",addr:"Shop No. 1, Yash Tower, Chowk, Pancard Club Road, Near Shroff House, Baner Gaon, Baner, Pune, Maharashtra – 411069",mail:"order@photopixel.co.in",mailLabel:"Order@photopixel.co.in",ig:"https://www.instagram.com/photopixel.co.in",igLabel:"@photopixel.co.in",map:"https://maps.app.goo.gl/8D8QmeCwSSKFmZFr6?g_st=i"},
+ {tab:"02 — VISHAL NAGAR",city:"VISHAL NAGAR",tag:"BRANCH",name:"PHOTO PIXEL® VISHAL NAGAR",svc:"Prints • Frames • Photo Gifts • Wall Art • Albums",addr:"Shop No. 2, Parkwood Society, New DP Road, Beside Trends, Brahmavrind Housing Society, Vishal Nagar, Pimple Nilakh, Pimpri-Chinchwad, Maharashtra – 411027",mail:"vishalnagar@photopixel.co.in",mailLabel:"Vishalnagar@photopixel.co.in",ig:"https://www.instagram.com/photopixel_stories",igLabel:"@photopixel_stories",map:"https://maps.app.goo.gl/WppLjaFTEZhgXsLQ7?g_st=iw"},
+ {tab:"03 — WAKAD",city:"WAKAD",soon:true}
+];
+var lt=$("#locTabs"),lp=$("#locPanels");
+locs.forEach(function(l,i){
+ var b=document.createElement("button");b.type="button";b.className="chip"+(i?"":" on");b.textContent=l.tab;b.onclick=function(){$$(".chip",lt).forEach(function(c,j){c.classList.toggle("on",j===i)});$$(".loc-panel",lp).forEach(function(p,j){p.classList.toggle("on",j===i)})};lt.appendChild(b);
+ var d=document.createElement("div");d.className="loc-panel"+(i?"":" on");
+ if(l.soon){d.innerHTML='<div><div class="sm">PUNE, MAHARASHTRA</div><div class="city">'+l.city+'</div></div><div class="soon"><div class="sm">COMING SOON 🚀</div><h3 style="font-family:var(--serif);font-size:1.8rem">A new PHOTO PIXEL® experience is on the way.</h3><p>Something special for your memories is coming soon.</p></div>'}
+ else{d.innerHTML='<div><div class="sm">'+(i?'PUNE, MAHARASHTRA':'PUNE, MAHARASHTRA')+'</div><div class="city">'+l.city+'</div><div class="sm" style="margin-top:22px">'+l.tag+'</div><h3 style="font-family:var(--serif);font-size:1.5rem">'+l.name+'</h3><p style="color:var(--muted);margin-top:6px">'+l.svc+'</p></div><dl><div><dt>Address</dt><dd>'+l.addr+'</dd></div><div><dt>Phone</dt><dd><a href="tel:+919975992227">+91 99759 92227</a></dd></div><div><dt>Email</dt><dd><a href="mailto:'+l.mail+'">'+l.mailLabel+'</a></dd></div><div><dt>Instagram</dt><dd><a href="'+l.ig+'" target="_blank" rel="noopener">'+l.igLabel+'</a></dd></div><div class="acts"><a class="btn btn-red" href="tel:+919975992227">Call Now</a><a class="btn btn-line" href="'+l.map+'" target="_blank" rel="noopener">Get Directions</a></div></dl>'}
+ lp.appendChild(d)});
+
+/* ---- Contact form ---- */
+$("#form").addEventListener("submit",function(e){e.preventDefault();
+ var f=e.target,m=$("#formMsg"),v=function(n){return f.elements[n].value.trim()};
+ if(!v("name")||!v("email")||!v("message")){m.style.color="var(--red-deep)";m.textContent="Please fill in your name, email and message.";return}
+ var data={name:v("name"),phone:v("phone"),email:v("email"),date:v("date"),service:v("service"),message:v("message")};
+ m.style.color="var(--muted)";m.textContent="Sending…";
+ var fallback=function(){var body="Name: "+data.name+"\nPhone: "+data.phone+"\nEmail: "+data.email+"\nPreferred date: "+data.date+"\nService: "+data.service+"\n\n"+data.message;location.href="mailto:"+INQUIRY_EMAIL+"?subject="+encodeURIComponent("Enquiry: "+data.service)+"&body="+encodeURIComponent(body);m.textContent="Opening your email app to send the enquiry…"};
+ fetch(INQUIRY_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}).then(function(r){if(!r.ok)throw 0;m.style.color="#0a7a2f";m.textContent="Thank you! We'll get back to you shortly.";f.reset()}).catch(fallback)});
+
+/* ---- Header / drawer ---- */
+var hdr=$("#hdr");function sc(){hdr.classList.toggle("scrolled",window.scrollY>60)}sc();window.addEventListener("scroll",sc,{passive:true});
+var dr=$("#drawer");$("#burger").onclick=function(){dr.classList.add("open")};$("#closeDrawer").onclick=function(){dr.classList.remove("open")};$$("a",dr).forEach(function(a){a.onclick=function(){dr.classList.remove("open")}});
+
+/* ---- Story word reveal ---- */
+var st=$("#story");st.innerHTML=st.textContent.split(" ").map(function(w){return '<span class="w">'+w+'</span>'}).join(" ");
+var ws=$$(".w",st);function wr(){var r=st.getBoundingClientRect(),p=(window.innerHeight*.85-r.top)/(window.innerHeight*.5);p=Math.max(0,Math.min(1,p));var n=Math.round(p*ws.length);ws.forEach(function(w,i){w.classList.toggle("on",i<n)})}
+window.addEventListener("scroll",wr,{passive:true});wr();
+
+/* ---- Reveal on scroll ---- */
+function observe(){var els=$$(".rv:not(.in)");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});els.forEach(function(e){io.observe(e)})}
+observe();
+
+/* ---- Loader: hide once everything is loaded (min. display time so the logo is seen) ---- */
+var t0=Date.now(),hidden=false;
+function hide(){if(hidden)return;hidden=true;var wait=Math.max(0,900-(Date.now()-t0));setTimeout(function(){$("#loader").classList.add("done");document.body.classList.remove("is-loading");document.body.classList.add("ready")},wait)}
+if(document.readyState==="complete")hide();else window.addEventListener("load",hide);
+setTimeout(hide,6000); /* never block the page on a slow image */
+})();
+</script>
+</body>
+</html>
