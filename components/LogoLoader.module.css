@@ -1,0 +1,269 @@
+/**
+ * Logo Loader Styles
+ * HY TECH MEDIA HUB Custom Loader
+ * Based on Uiverse.io by SchawnnahJ
+ * MIT License
+ * 
+ * Scoped with "loader-" prefix
+ */
+
+.loaderContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.logoWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+}
+
+.logoSvg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.1));
+}
+
+.outerRing {
+  animation: rotateRing 3s linear infinite;
+  stroke: #00894d;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+@keyframes rotateRing {
+  from {
+    transform: rotate(0deg);
+    stroke-dasharray: 300, 400;
+  }
+  50% {
+    stroke-dasharray: 100, 400;
+    stroke-dashoffset: -100;
+  }
+  100% {
+    transform: rotate(360deg);
+    stroke-dasharray: 300, 400;
+    stroke-dashoffset: -400;
+  }
+}
+
+.logoText {
+  animation: textPulse 2s ease-in-out infinite;
+  font-family: 'Arial', sans-serif;
+  letter-spacing: 4px;
+}
+
+@keyframes textPulse {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 2px rgba(0, 137, 78, 0.3));
+  }
+  50% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 8px rgba(0, 137, 78, 0.6));
+  }
+}
+
+.dot1 {
+  animation: dot1Animation 2s ease-in-out infinite;
+  fill: rgba(225, 20, 98, 0.75);
+}
+
+.dot2 {
+  animation: dot2Animation 2s ease-in-out infinite;
+  fill: rgba(111, 202, 220, 0.75);
+}
+
+@keyframes dot1Animation {
+  0%, 100% {
+    r: 6;
+    opacity: 0.75;
+  }
+  50% {
+    r: 10;
+    opacity: 0.3;
+  }
+}
+
+@keyframes dot2Animation {
+  0%, 100% {
+    r: 6;
+    opacity: 0.75;
+  }
+  50% {
+    r: 10;
+    opacity: 0.3;
+  }
+}
+
+.accentCircle1,
+.accentCircle2,
+.accentCircle3 {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.accentCircle1 {
+  width: 120%;
+  height: 120%;
+  border-color: rgba(0, 137, 78, 0.2);
+  animation: pulse1 2s ease-in-out infinite;
+}
+
+.accentCircle2 {
+  width: 150%;
+  height: 150%;
+  border-color: rgba(0, 255, 214, 0.15);
+  animation: pulse2 2s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+.accentCircle3 {
+  width: 180%;
+  height: 180%;
+  border-color: rgba(8, 226, 96, 0.1);
+  animation: pulse3 2s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+@keyframes pulse1 {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulse2 {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulse3 {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+.loadingText {
+  font-size: 14px;
+  font-weight: 500;
+  color: #00894d;
+  letter-spacing: 1px;
+  animation: textBounce 1.5s ease-in-out infinite;
+  margin: 0;
+}
+
+@keyframes textBounce {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.sizeSmall .logo {
+  width: 60px;
+  height: 60px;
+}
+
+.sizeMedium .logo {
+  width: 120px;
+  height: 120px;
+}
+
+.sizeLarge .logo {
+  width: 200px;
+  height: 200px;
+}
+
+.fullScreenLoader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.fullScreenBackdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(5px);
+  z-index: -1;
+}
+
+@media (max-width: 768px) {
+  .sizeLarge .logo {
+    width: 150px;
+    height: 150px;
+  }
+
+  .loadingText {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .logo {
+    color: #fff;
+  }
+
+  .loadingText {
+    color: #00ff00;
+  }
+
+  .accentCircle1 {
+    border-color: rgba(0, 255, 214, 0.3);
+  }
+
+  .accentCircle2 {
+    border-color: rgba(8, 226, 96, 0.2);
+  }
+
+  .accentCircle3 {
+    border-color: rgba(0, 137, 78, 0.15);
+  }
+
+  .fullScreenBackdrop {
+    background: rgba(20, 20, 20, 0.95);
+  }
+}
