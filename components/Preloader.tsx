@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
-import { asset } from "@/lib/assets";
+import HYLoaderIcon from "./HYLoaderIcon";
 
 const SHOW_MS = 1100;
 
@@ -41,14 +40,7 @@ export default function Preloader() {
       aria-hidden="true"
       className="fixed inset-0 z-[100] grid place-items-center bg-white"
     >
-      <Image
-        src={asset("hy-logo.png")}
-        alt=""
-        width={112}
-        height={112}
-        priority
-        className="hy-pulse h-24 w-24 object-contain sm:h-28 sm:w-28"
-      />
+      <HYLoaderIcon size="large" />
       <p className="absolute inset-x-0 bottom-10 text-center text-[10px] font-semibold uppercase tracking-[0.5em] text-neutral-400">
         HY Tech Media Hub
       </p>
