@@ -1,23 +1,39 @@
-import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import Clients from "@/components/Clients";
-import Services from "@/components/Services";
-import Work from "@/components/Work";
-import Why from "@/components/Why";
-import Team from "@/components/Team";
-import CtaSection from "@/components/CtaSection";
+'use client'
 
-export default function HomePage() {
+import { useState, useEffect } from 'react'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import Marquee from './components/Marquee'
+import Services from './components/Services'
+import Team from './components/Team'
+import WhyHyTech from './components/WhyHyTech'
+import CTA from './components/CTA'
+import Footer from './components/Footer'
+import Portfolio from './components/Portfolio'
+import Preloader from './components/Preloader'
+
+export default function Home() {
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    setLoading(false)
+  }, [])
+
+  if (loading) {
+    return <Preloader />
+  }
+
   return (
-    <>
+    <main className="bg-black">
+      <Navbar />
       <Hero />
       <Marquee />
-      <Clients />
       <Services />
-      <Work />
-      <Why />
+      <Portfolio />
       <Team />
-      <CtaSection />
-    </>
-  );
+      <WhyHyTech />
+      <CTA />
+      <Footer />
+    </main>
+  )
 }

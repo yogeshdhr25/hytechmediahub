@@ -1,49 +1,14 @@
-/**
- * MobileMenu Component
- * From Uiverse.io by mymiamo
- * Glass-morphism mobile navigation with smooth animations
- */
-
-import styles from './MobileMenu.module.css';
-
-interface MenuItem {
-  icon?: string;
-  label: string;
-  href?: string;
-}
-
-interface MobileMenuProps {
-  items?: MenuItem[];
-  activeItem?: string;
-  onItemClick?: (label: string) => void;
-}
-
-export default function MobileMenu({
-  items = [
-    { icon: '🏠', label: 'Home', href: '#' },
-    { icon: '📱', label: 'Services', href: '#services' },
-    { icon: '👥', label: 'Team', href: '#team' },
-    { icon: '📧', label: 'Contact', href: '#contact' },
-  ],
-  activeItem = 'Home',
-  onItemClick
-}: MobileMenuProps) {
+'use client'
+export default function MobileMenu({ isOpen, setIsOpen }: any) {
+  if (!isOpen) return null
   return (
-    <nav className={styles['mobile-menu']}>
-      {items.map((item) => (
-        <a
-          key={item.label}
-          href={item.href || '#'}
-          className={`${styles['menu-item']} ${activeItem === item.label ? styles['active'] : ''}`}
-          onClick={(e) => {
-            e.preventDefault();
-            onItemClick?.(item.label);
-          }}
-        >
-          {item.icon && <span className={styles['menu-icon']}>{item.icon}</span>}
-          <span className={styles['menu-label']}>{item.label}</span>
-        </a>
-      ))}
-    </nav>
-  );
+    <div className="glass-morphism md:hidden border-t border-cyan/20 p-4">
+      <div className="flex flex-col gap-4">
+        <a href="#services" onClick={() => setIsOpen(false)}>Services</a>
+        <a href="#team" onClick={() => setIsOpen(false)}>Team</a>
+        <a href="#portfolio" onClick={() => setIsOpen(false)}>Portfolio</a>
+        <a href="#contact" onClick={() => setIsOpen(false)}>Contact</a>
+      </div>
+    </div>
+  )
 }
